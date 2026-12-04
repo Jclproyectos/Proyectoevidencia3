@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tienda oficial Ray-Ban Meta (Gen 3) y ecosistema de realidad extendida, IA y hardware inteligente: Meta Quest 3, Meta VR Glasses, Oakley Meta, Muse Charm, Meta Neural Band, Apple Vision Pro, iPhone 18 Pro Max, Galaxy XR y Samsung Ballie.">
+  <title>Ray-Ban Meta (Gen 3) &amp; Ecosistema Tech | E-Commerce 3D</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Fondos ambientales animados -->
+  <div class="ambient-orb orb-1" aria-hidden="true"></div>
+  <div class="ambient-orb orb-2" aria-hidden="true"></div>
+
+  <!-- CABECERA SEMÁNTICA CON DESPLEGABLE DE PRODUCTOS -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand-logo" aria-label="Inicio Ray-Ban Meta Gen 3">
+        <span class="badge-rb">RAY-BAN</span>
+        <span class="brand-meta">META <small>GEN 3</small></span>
+      </a>
+
+      <button type="button" class="menu-toggle" id="btnMenuMobile" aria-expanded="false" aria-controls="navPrincipal">
+        ☰ Menú
+      </button>
+
+      <nav id="navPrincipal" class="main-nav" aria-label="Navegación principal">
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li class="nav-dropdown" id="navDropdownProductos">
+            <button type="button" class="dropdown-trigger" id="btnDropdownProductos" aria-expanded="false" aria-controls="menuProductos">
+              Productos <span class="dropdown-caret" aria-hidden="true">▾</span>
+            </button>
+            <div id="menuProductos" class="dropdown-menu" role="menu" aria-label="Desplegable de productos">
+              <div class="dropdown-header-bar">
+                <span>Catálogo E-Commerce (12 productos)</span>
+                <button type="button" class="dropdown-link-all" data-filtro-nav="todos">Ver todos</button>
+              </div>
+              <ul class="dropdown-product-list" id="dropdownProductList"></ul>
+            </div>
+          </li>
+          <li><a href="#modelos">Catálogo</a></li>
+          <li><a href="#comparativa">Comparativa</a></li>
+          <li><a href="#desglose">Especificaciones</a></li>
+          <li><a href="#reserva" class="nav-cta">Comprar Ahora</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- SECCIÓN HERO CON ANIMACIONES AVANZADAS Y VITRINA 3D MULTI-PRODUCTO -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal-item">
+          <p class="eyebrow">NUEVA GENERACIÓN 2026 • E-COMMERCE INTERACTIVO 3D</p>
+          <h1>Ray-Ban Meta (Gen 3) y el futuro de la tecnología inteligente.</h1>
+          <p class="hero-lead">
+            Explora nuestra tienda de hardware de vanguardia: desde los lentes Ray-Ban Meta (Gen 3) y Oakley Meta hasta Meta Quest 3, Apple Vision Pro, iPhone 18 Pro Max, Galaxy XR, Muse Charm, Meta Neural Band y Samsung Ballie.
+          </p>
+
+          <ul class="hero-highlights">
+            <li>Vitrina 3D interactiva con rotación libre, escáner HUD y selector de producto en 3D</li>
+            <li>Desplegable de productos con acceso directo al formulario de compra del artículo elegido</li>
+            <li>Cotizador en vivo en soles (S/) con descuentos por volumen y código promocional</li>
+          </ul>
+
+          <div class="hero-actions">
+            <a href="#modelos" class="btn btn-primary btn-shimmer">Explorar Productos</a>
+            <button type="button" id="btnSimularIA" class="btn btn-outline">Probar Comando "Hey Meta"</button>
+          </div>
+
+          <!-- Caja interactiva con ecualizador de voz animado -->
+          <div id="respuestaIA" class="ia-live-box" aria-live="polite">
+            <div class="voice-bars" id="voiceBars" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <p id="textoIA">Estado de Meta AI: En espera de activación por voz...</p>
+          </div>
+        </div>
+
+        <!-- Vitrina 3D interactiva con láser, ondas, telemetría y selector 3D estilo Ray-Ban Meta -->
+        <div class="hero-visual reveal-item">
+          <div class="glasses-stage" id="glassesStage">
+            <div class="hud-grid-bg" aria-hidden="true"></div>
+            <div class="hud-scanner-line" aria-hidden="true"></div>
+            <div class="ai-pulse-ring" aria-hidden="true"></div>
+            <div class="ai-pulse-ring delay-ring" aria-hidden="true"></div>
+
+            <div class="stage-top-bar">
+              <span class="stage-3d-badge" id="badge3dProducto">VISTA 3D • RAY-BAN META GEN 3</span>
+              <button type="button" id="btnComprarDesde3D" class="stage-buy-btn">Comprar este 3D →</button>
+            </div>
+
+            <div class="glasses-3d-wrapper" id="glasses3dWrapper">
+                            <svg viewBox="0 0 600 245" class="glasses-svg" id="escena3dSvg" role="img" aria-label="Ilustración 3D interactiva única por producto">
+                <defs>
+                  <linearGradient id="frameGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#334155"/>
+                    <stop offset="45%" stop-color="#0f172a"/>
+                    <stop offset="100%" stop-color="#1e293b"/>
+                  </linearGradient>
+                  <linearGradient id="titaniumGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#cbd5e1"/>
+                    <stop offset="50%" stop-color="#475569"/>
+                    <stop offset="100%" stop-color="#1e293b"/>
+                  </linearGradient>
+                  <linearGradient id="questWhiteGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#f8fafc"/>
+                    <stop offset="55%" stop-color="#cbd5e1"/>
+                    <stop offset="100%" stop-color="#64748b"/>
+                  </linearGradient>
+                  <linearGradient id="ballieYellowGrad" x1="15%" y1="10%" x2="85%" y2="90%">
+                    <stop offset="0%" stop-color="#fde047"/>
+                    <stop offset="55%" stop-color="#eab308"/>
+                    <stop offset="100%" stop-color="#a16207"/>
+                  </linearGradient>
+                  <linearGradient id="lensGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45"/>
+                    <stop offset="50%" stop-color="#0f172a" stop-opacity="0.88"/>
+                    <stop offset="100%" stop-color="#a855f7" stop-opacity="0.5"/>
+                  </linearGradient>
+                  <linearGradient id="transitionsGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.42"/>
+                    <stop offset="50%" stop-color="#1e1b4b" stop-opacity="0.86"/>
+                    <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.45"/>
+                  </linearGradient>
+                  <linearGradient id="prizmGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#f97316" stop-opacity="0.55"/>
+                    <stop offset="50%" stop-color="#ec4899" stop-opacity="0.45"/>
+                    <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.55"/>
+                  </linearGradient>
+                  <linearGradient id="visorGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.38"/>
+                    <stop offset="50%" stop-color="#6366f1" stop-opacity="0.32"/>
+                    <stop offset="100%" stop-color="#a855f7" stop-opacity="0.45"/>
+                  </linearGradient>
+                  <linearGradient id="glareGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+                    <stop offset="50%" stop-color="#ffffff" stop-opacity="0.35"/>
+                    <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+
+                <!-- 1. RAY-BAN META WAYFARER (GEN 3) -->
+                <g class="model-3d-item" data-model-3d="wayfarer">
+                  <path d="M42,64 Q150,46 266,64 L286,78 Q300,72 314,78 L334,64 Q450,46 558,64 L548,106 Q532,188 430,188 Q340,188 322,115 L312,92 Q300,88 288,92 L278,115 Q260,188 170,188 Q68,188 52,106 Z" fill="url(#frameGrad)" stroke="#64748b" stroke-width="2.5"/>
+                  <path d="M68,78 Q155,63 252,78 L262,112 Q245,172 170,172 Q82,172 72,112 Z" fill="url(#lensGrad)"/>
+                  <path d="M348,78 Q445,63 532,78 L528,112 Q518,172 430,172 Q355,172 338,112 Z" fill="url(#lensGrad)"/>
+                  <polygon points="85,75 130,75 105,168 65,168" fill="url(#glareGrad)" class="lens-glare"/>
+                  <polygon points="365,75 410,75 385,168 345,168" fill="url(#glareGrad)" class="lens-glare"/>
+                  <circle cx="62" cy="76" r="9" fill="#090d16" stroke="#38bdf8" stroke-width="2"/>
+                  <circle cx="62" cy="76" r="3.5" fill="#38bdf8" class="camera-led"/>
+                  <circle cx="538" cy="76" r="9" fill="#090d16" stroke="#a855f7" stroke-width="2"/>
+                  <circle cx="538" cy="76" r="3.5" fill="#e879f9" class="privacy-led"/>
+                </g>
+
+                <!-- 2. RAY-BAN META HEADLINER (GEN 3) - Montura redondeada + puente ojo de cerradura + cristales Transitions -->
+                <g class="model-3d-item" data-model-3d="headliner" style="display:none;">
+                  <path d="M65,86 Q165,44 268,84 L286,88 Q300,76 314,88 L332,84 Q435,44 535,86 L526,118 Q514,196 422,196 Q336,196 324,122 L310,104 L290,104 L276,122 Q264,196 178,196 Q86,196 74,118 Z" fill="#292524" stroke="#f59e0b" stroke-width="2"/>
+                  <circle cx="176" cy="126" r="56" fill="url(#transitionsGrad)" stroke="#78716c" stroke-width="2"/>
+                  <circle cx="424" cy="126" r="56" fill="url(#transitionsGrad)" stroke="#78716c" stroke-width="2"/>
+                  <ellipse cx="156" cy="108" rx="14" ry="26" transform="rotate(-22 156 108)" fill="url(#glareGrad)" class="lens-glare"/>
+                  <ellipse cx="404" cy="108" rx="14" ry="26" transform="rotate(-22 404 108)" fill="url(#glareGrad)" class="lens-glare"/>
+                  <circle cx="94" cy="84" r="8" fill="#090d16" stroke="#f59e0b" stroke-width="2"/>
+                  <circle cx="94" cy="84" r="3" fill="#fbbf24" class="camera-led"/>
+                  <circle cx="506" cy="84" r="8" fill="#090d16" stroke="#38bdf8" stroke-width="2"/>
+                  <circle cx="506" cy="84" r="3" fill="#38bdf8" class="privacy-led"/>
+                </g>
+
+                <!-- 3. RAY-BAN META SKYLER CAT-EYE (GEN 3) - Silueta Cat-Eye alada + zafiro -->
+                <g class="model-3d-item" data-model-3d="skyler" style="display:none;">
+                  <path d="M28,54 Q152,58 272,82 L288,88 Q300,82 312,88 L328,82 Q448,58 572,54 L544,112 Q522,184 426,184 Q342,184 324,116 L310,98 L290,98 L276,116 Q258,184 174,184 Q78,184 56,112 Z" fill="#1e293b" stroke="#a855f7" stroke-width="2.4"/>
+                  <path d="M62,72 Q158,72 256,90 L258,120 Q242,168 174,168 Q94,168 74,114 Z" fill="url(#visorGrad)"/>
+                  <path d="M538,72 Q442,72 344,90 L342,120 Q358,168 426,168 Q506,168 526,114 Z" fill="url(#visorGrad)"/>
+                  <polygon points="90,74 134,74 112,162 72,162" fill="url(#glareGrad)" class="lens-glare"/>
+                  <polygon points="366,82 410,82 388,162 348,162" fill="url(#glareGrad)" class="lens-glare"/>
+                  <circle cx="48" cy="64" r="7.5" fill="#090d16" stroke="#e879f9" stroke-width="2"/>
+                  <circle cx="48" cy="64" r="3" fill="#e879f9" class="camera-led"/>
+                  <circle cx="552" cy="64" r="7.5" fill="#090d16" stroke="#38bdf8" stroke-width="2"/>
+                  <circle cx="552" cy="64" r="3" fill="#38bdf8" class="privacy-led"/>
+                </g>
+
+                <!-- 4. OAKLEY META - Pantalla deportiva envolvente monolente Prizm + ventilación superior -->
+                <g class="model-3d-item" data-model-3d="oakley-meta" style="display:none;">
+                  <path d="M36,74 Q300,34 564,74 L550,124 Q520,178 418,176 Q336,174 300,142 Q264,174 182,176 Q80,178 50,124 Z" fill="#0f172a" stroke="#f97316" stroke-width="2.8"/>
+                  <path d="M54,84 Q300,48 546,84 L534,120 Q508,164 416,162 Q338,160 300,130 Q262,160 184,162 Q92,164 66,120 Z" fill="url(#prizmGrad)"/>
+                  <!-- Tomas de aire deportivas superiores -->
+                  <rect x="135" y="60" width="38" height="6" rx="3" fill="#f97316" opacity="0.85"/>
+                  <rect x="427" y="60" width="38" height="6" rx="3" fill="#f97316" opacity="0.85"/>
+                  <!-- Puente nasal agresivo O-Matter -->
+                  <path d="M276,126 L300,104 L324,126 L312,144 L300,132 L288,144 Z" fill="#1e293b" stroke="#fb923c" stroke-width="1.6"/>
+                  <polygon points="105,74 165,74 135,160 80,160" fill="url(#glareGrad)" class="lens-glare"/>
+                  <circle cx="300" cy="74" r="7" fill="#090d16" stroke="#38bdf8" stroke-width="2"/>
+                  <circle cx="300" cy="74" r="2.8" fill="#38bdf8" class="camera-led"/>
+                </g>
+
+                <!-- 5. META QUEST 3 - Visor blanco con 3 píldoras frontales de sensores + 2 controles Touch Plus -->
+                <g class="model-3d-item" data-model-3d="meta-quest-3" style="display:none;">
+                  <!-- Controlador Touch Plus Izquierdo -->
+                  <g transform="translate(88, 125) rotate(-14)">
+                    <ellipse cx="0" cy="-24" rx="26" ry="14" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+                    <circle cx="-6" cy="-25" r="5" fill="#38bdf8"/>
+                    <circle cx="8" cy="-22" r="3.5" fill="#cbd5e1"/>
+                    <path d="M-10,-12 L10,-12 L6,44 Q0,50 -6,44 Z" fill="url(#questWhiteGrad)" stroke="#64748b" stroke-width="1.5"/>
+                  </g>
+                  <!-- Controlador Touch Plus Derecho -->
+                  <g transform="translate(512, 125) rotate(14)">
+                    <ellipse cx="0" cy="-24" rx="26" ry="14" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+                    <circle cx="6" cy="-25" r="5" fill="#38bdf8"/>
+                    <circle cx="-8" cy="-22" r="3.5" fill="#cbd5e1"/>
+                    <path d="M-10,-12 L10,-12 L6,44 Q0,50 -6,44 Z" fill="url(#questWhiteGrad)" stroke="#64748b" stroke-width="1.5"/>
+                  </g>
+                  <!-- Carcasa principal Meta Quest 3 -->
+                  <rect x="162" y="56" width="276" height="114" rx="48" fill="url(#questWhiteGrad)" stroke="#38bdf8" stroke-width="2.5"/>
+                  <rect x="172" y="66" width="256" height="94" rx="40" fill="#e2e8f0" opacity="0.25"/>
+                  <!-- 3 Píldoras características de cámaras/profundidad Quest 3 -->
+                  <rect x="206" y="88" width="26" height="52" rx="13" fill="#090d16" stroke="#475569" stroke-width="2"/>
+                  <circle cx="219" cy="102" r="5.5" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+                  <circle cx="219" cy="126" r="5.5" fill="#1e293b" stroke="#a855f7" stroke-width="1.5"/>
+
+                  <rect x="287" y="88" width="26" height="52" rx="13" fill="#090d16" stroke="#475569" stroke-width="2"/>
+                  <circle cx="300" cy="103" r="4.5" fill="#38bdf8" class="camera-led"/>
+                  <rect x="295" y="118" width="10" height="14" rx="4" fill="#334155"/>
+
+                  <rect x="368" y="88" width="26" height="52" rx="13" fill="#090d16" stroke="#475569" stroke-width="2"/>
+                  <circle cx="381" cy="102" r="5.5" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+                  <circle cx="381" cy="126" r="5.5" fill="#1e293b" stroke="#a855f7" stroke-width="1.5"/>
+                </g>
+
+                <!-- 6. META VR GLASSES - Gafas VR ultradelgadas con ópticas pancake iluminadas y patillas de guía de ondas -->
+                <g class="model-3d-item" data-model-3d="meta-vr-glasses" style="display:none;">
+                  <!-- Patillas futuristas laterales -->
+                  <path d="M98,94 L46,84 L42,108 L98,118 Z" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
+                  <path d="M502,94 L554,84 L558,108 L502,118 Z" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
+                  <!-- Cuerpo óptico delgado -->
+                  <path d="M96,74 Q300,60 504,74 L496,154 Q395,168 320,144 Q300,136 280,144 Q205,168 104,154 Z" fill="#0b1120" stroke="#38bdf8" stroke-width="2.5"/>
+                  <!-- Ópticas Pancake duales concéntricas -->
+                  <ellipse cx="204" cy="112" rx="74" ry="34" fill="url(#visorGrad)" stroke="#38bdf8" stroke-width="2"/>
+                  <ellipse cx="204" cy="112" rx="46" ry="20" fill="none" stroke="#a5f3fc" stroke-width="1.2" stroke-dasharray="5 3"/>
+                  <ellipse cx="396" cy="112" rx="74" ry="34" fill="url(#visorGrad)" stroke="#a855f7" stroke-width="2"/>
+                  <ellipse cx="396" cy="112" rx="46" ry="20" fill="none" stroke="#e879f9" stroke-width="1.2" stroke-dasharray="5 3"/>
+                  <line x1="278" y1="106" x2="322" y2="106" stroke="#38bdf8" stroke-width="3"/>
+                </g>
+
+                <!-- 7. APPLE VISION PRO - Visor de vidrio laminado 3D curvo + marco de aluminio + Digital Crown + Solo Knit Band -->
+                <g class="model-3d-item" data-model-3d="apple-vision-pro" style="display:none;">
+                  <!-- Banda trasera Solo Knit acanalada -->
+                  <path d="M136,84 C72,84 64,148 136,148" fill="none" stroke="#94a3b8" stroke-width="16" stroke-linecap="round"/>
+                  <path d="M464,84 C528,84 536,148 464,148" fill="none" stroke="#94a3b8" stroke-width="16" stroke-linecap="round"/>
+                  <!-- Corona Digital superior derecha -->
+                  <rect x="406" y="46" width="22" height="10" rx="4" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+                  <!-- Marco de aleación de aluminio -->
+                  <path d="M132,68 Q300,44 468,68 Q490,116 462,164 Q375,184 300,156 Q225,184 138,164 Q110,116 132,68 Z" fill="url(#titaniumGrad)" stroke="#e2e8f0" stroke-width="2.5"/>
+                  <!-- Cristal frontal continuo laminado 3D -->
+                  <path d="M142,74 Q300,52 458,74 Q478,116 452,156 Q372,174 300,148 Q228,174 148,156 Q122,116 142,74 Z" fill="#050811" stroke="#38bdf8" stroke-width="1.5"/>
+                  <!-- Efecto EyeSight sutil -->
+                  <ellipse cx="226" cy="112" rx="42" ry="22" fill="url(#visorGrad)" opacity="0.75"/>
+                  <ellipse cx="374" cy="112" rx="42" ry="22" fill="url(#visorGrad)" opacity="0.75"/>
+                  <polygon points="170,68 235,68 195,162 145,162" fill="url(#glareGrad)" class="lens-glare"/>
+                </g>
+
+                <!-- 8. GALAXY XR - Visor espacial metálico angular con halo superior y sensores frontales -->
+                <g class="model-3d-item" data-model-3d="galaxy-xr" style="display:none;">
+                  <!-- Arco Halo ergonómico superior -->
+                  <path d="M148,88 Q300,14 452,88" fill="none" stroke="#64748b" stroke-width="10" stroke-linecap="round"/>
+                  <path d="M196,56 Q300,26 404,56" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+                  <!-- Cuerpo visor angular Galaxy XR -->
+                  <polygon points="126,82 300,64 474,82 458,154 300,172 142,154" fill="url(#titaniumGrad)" stroke="#6366f1" stroke-width="2.5"/>
+                  <polygon points="144,90 300,74 456,90 444,144 300,158 156,144" fill="#090d16"/>
+                  <!-- Barra luminosa Galaxy AI + 4 sensores de seguimiento -->
+                  <line x1="172" y1="86" x2="428" y2="86" stroke="#38bdf8" stroke-width="2.5"/>
+                  <circle cx="176" cy="118" r="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+                  <circle cx="246" cy="116" r="14" fill="url(#visorGrad)" stroke="#6366f1" stroke-width="1.8"/>
+                  <circle cx="354" cy="116" r="14" fill="url(#visorGrad)" stroke="#6366f1" stroke-width="1.8"/>
+                  <circle cx="424" cy="118" r="8" fill="#1e293b" stroke="#a855f7" stroke-width="2"/>
+                </g>
+
+                <!-- 9. MUSE CHARM - Amuleto / dije inteligente facetado con cadena y núcleo biométrico -->
+                <g class="model-3d-item" data-model-3d="muse-charm" style="display:none;">
+                  <!-- Cadena metálica superior -->
+                  <path d="M210,16 Q300,92 390,16" fill="none" stroke="#94a3b8" stroke-width="3" stroke-dasharray="6 4"/>
+                  <circle cx="300" cy="60" r="9" fill="none" stroke="#cbd5e1" stroke-width="3"/>
+                  <!-- Cuerpo octogonal facetado del dije Muse Charm -->
+                  <polygon points="300,68 352,92 368,146 334,196 266,196 232,146 248,92" fill="url(#frameGrad)" stroke="#a855f7" stroke-width="2.8"/>
+                  <polygon points="300,82 340,100 352,142 326,182 274,182 248,142 260,100" fill="#090d16" stroke="#38bdf8" stroke-width="1.5"/>
+                  <!-- Núcleo luminoso de telemetría -->
+                  <circle cx="300" cy="134" r="24" fill="url(#visorGrad)" stroke="#e879f9" stroke-width="2"/>
+                  <circle cx="300" cy="134" r="8" fill="#38bdf8" class="camera-led"/>
+                  <polygon points="265,82 296,82 278,184 252,184" fill="url(#glareGrad)" class="lens-glare"/>
+                </g>
+
+                <!-- 10. META NEURAL BAND - Brazalete neural sEMG segmentado con nodos sensores y onda bioeléctrica -->
+                <g class="model-3d-item" data-model-3d="meta-neural-band" style="display:none;">
+                  <!-- Banda curva 3D de muñeca -->
+                  <path d="M150,122 C150,58 450,58 450,122 C450,186 150,186 150,122 Z" fill="none" stroke="#1e293b" stroke-width="34"/>
+                  <path d="M150,122 C150,58 450,58 450,122 C450,186 150,186 150,122 Z" fill="none" stroke="#38bdf8" stroke-width="2"/>
+                  <!-- Módulo central de procesamiento sEMG -->
+                  <rect x="242" y="44" width="116" height="36" rx="12" fill="#090d16" stroke="#a855f7" stroke-width="2.5"/>
+                  <!-- Señal neural en vivo dentro del módulo -->
+                  <polyline points="256,62 274,62 282,50 292,74 302,52 312,68 320,62 344,62" fill="none" stroke="#38bdf8" stroke-width="2.2"/>
+                  <!-- Nodos electrodos sEMG alrededor de la correa -->
+                  <circle cx="176" cy="96" r="7" fill="#38bdf8" class="camera-led"/>
+                  <circle cx="176" cy="148" r="7" fill="#a855f7" class="privacy-led"/>
+                  <circle cx="300" cy="170" r="8" fill="#38bdf8" class="camera-led"/>
+                  <circle cx="424" cy="96" r="7" fill="#38bdf8" class="camera-led"/>
+                  <circle cx="424" cy="148" r="7" fill="#a855f7" class="privacy-led"/>
+                </g>
+
+                <!-- 11. IPHONE 18 PRO MAX - Vista 3D doble: chasis titanio con módulo triple cámara Pro + pantalla Dynamic Island -->
+                <g class="model-3d-item" data-model-3d="iphone-18-pro-max" style="display:none;">
+                  <!-- Cuerpo trasero (lado izquierdo en perspectiva) -->
+                  <rect x="172" y="28" width="126" height="188" rx="22" fill="url(#titaniumGrad)" stroke="#94a3b8" stroke-width="2.2"/>
+                  <!-- Módulo cuadrado de triple cámara Pro + LiDAR -->
+                  <rect x="184" y="40" width="62" height="62" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="1.6"/>
+                  <circle cx="202" cy="58" r="11" fill="#050811" stroke="#38bdf8" stroke-width="2"/>
+                  <circle cx="202" cy="84" r="11" fill="#050811" stroke="#38bdf8" stroke-width="2"/>
+                  <circle cx="228" cy="71" r="11" fill="#050811" stroke="#a855f7" stroke-width="2"/>
+                  <circle cx="228" cy="49" r="4" fill="#fef08a"/>
+                  <circle cx="228" cy="91" r="4.5" fill="#334155"/>
+
+                  <!-- Cuerpo frontal (lado derecho superpuesto en 3D) -->
+                  <rect x="276" y="20" width="136" height="202" rx="24" fill="#090d16" stroke="#38bdf8" stroke-width="2.6"/>
+                  <rect x="284" y="28" width="120" height="186" rx="18" fill="url(#visorGrad)"/>
+                  <!-- Dynamic Island -->
+                  <rect x="322" y="36" width="44" height="10" rx="5" fill="#020617" stroke="#38bdf8" stroke-width="1"/>
+                  <polygon points="292,30 336,30 310,210 284,210" fill="url(#glareGrad)" class="lens-glare"/>
+                </g>
+
+                <!-- 12. SAMSUNG BALLIE - Robot compañero esférico amarillo con lente proyector frontal y haz de proyección -->
+                <g class="model-3d-item" data-model-3d="samsung-ballie" style="display:none;">
+                  <!-- Sombra en el suelo -->
+                  <ellipse cx="300" cy="208" rx="64" ry="10" fill="#38bdf8" opacity="0.22"/>
+                  <!-- Esfera principal amarilla estilo Ballie -->
+                  <circle cx="300" cy="118" r="78" fill="url(#ballieYellowGrad)" stroke="#fef08a" stroke-width="2.5"/>
+                  <!-- Líneas de unión de ruedas laterales -->
+                  <path d="M242,64 Q224,118 242,172" fill="none" stroke="#713f12" stroke-width="3"/>
+                  <path d="M358,64 Q376,118 358,172" fill="none" stroke="#713f12" stroke-width="3"/>
+                  <!-- Visor / Ojo proyector central oscuro -->
+                  <rect x="266" y="92" width="68" height="44" rx="22" fill="#090d16" stroke="#38bdf8" stroke-width="2.5"/>
+                  <circle cx="288" cy="114" r="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+                  <circle cx="288" cy="114" r="5" fill="#38bdf8" class="camera-led"/>
+                  <circle cx="316" cy="114" r="6" fill="#a855f7" class="privacy-led"/>
+                  <polygon points="256,48 292,48 272,188 242,188" fill="url(#glareGrad)" class="lens-glare"/>
+                </g>
+
+                <!-- Telemetría HUD interactiva flotante -->
+                <rect x="358" y="168" width="218" height="44" rx="8" fill="#050811" fill-opacity="0.78" stroke="#38bdf8" stroke-width="1.2"/>
+                <text x="368" y="186" fill="#38bdf8" font-family="monospace" font-size="11" font-weight="bold" id="hudTituloSvg">HUD 3D: RAY-BAN META</text>
+                <text x="368" y="202" fill="#a5f3fc" font-family="monospace" font-size="10.5" id="hudTextoSvg">16MP 4K • Audio Espacial</text>
+              </svg>
+            </div>
+
+            <!-- Selector 3D rápido de productos -->
+            <div class="stage-3d-switcher" role="group" aria-label="Cambiar producto en vista 3D">
+              <button type="button" class="chip-3d active" data-3d-id="wayfarer">Wayfarer</button>
+              <button type="button" class="chip-3d" data-3d-id="headliner">Headliner</button>
+              <button type="button" class="chip-3d" data-3d-id="skyler">Skyler</button>
+              <button type="button" class="chip-3d" data-3d-id="oakley-meta">Oakley Meta</button>
+              <button type="button" class="chip-3d" data-3d-id="meta-quest-3">Quest 3</button>
+              <button type="button" class="chip-3d" data-3d-id="meta-vr-glasses">Meta VR</button>
+              <button type="button" class="chip-3d" data-3d-id="apple-vision-pro">Vision Pro</button>
+              <button type="button" class="chip-3d" data-3d-id="galaxy-xr">Galaxy XR</button>
+              <button type="button" class="chip-3d" data-3d-id="muse-charm">Muse Charm</button>
+              <button type="button" class="chip-3d" data-3d-id="meta-neural-band">Neural Band</button>
+              <button type="button" class="chip-3d" data-3d-id="iphone-18-pro-max">iPhone 18 PM</button>
+              <button type="button" class="chip-3d" data-3d-id="samsung-ballie">Ballie</button>
+            </div>
+
+            <div class="stage-caption">
+              <span id="stageSpec1">Sensor 16MP 4K</span>
+              <span>•</span>
+              <span id="stageSpec2">Micro-LED HUD</span>
+              <span>•</span>
+              <span>Mueve el cursor para rotar 3D</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN CATÁLOGO DINÁMICO E-COMMERCE -->
+    <section id="modelos" class="catalog-section">
+      <div class="container">
+        <div class="section-header reveal-item">
+          <h2>Catálogo E-Commerce de Productos</h2>
+          <p>Filtra por categoría o haz clic en cualquier producto para llevarlo directo al formulario de compra y previsualizarlo en 3D.</p>
+        </div>
+
+        <div class="filter-bar reveal-item" role="group" aria-label="Filtrar productos por categoría">
+          <button type="button" class="filter-btn active" data-filtro="todos">Todos los productos</button>
+          <button type="button" class="filter-btn" data-filtro="Lentes IA">Lentes IA</button>
+          <button type="button" class="filter-btn" data-filtro="Realidad XR/VR">Realidad XR/VR</button>
+          <button type="button" class="filter-btn" data-filtro="Wearables IA">Wearables IA</button>
+          <button type="button" class="filter-btn" data-filtro="Smartphones &amp; Robótica">Smartphones &amp; Robótica</button>
+        </div>
+
+        <div id="catalogoGrid" class="products-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN TABLA COMPARATIVA SEMÁNTICA -->
+    <section id="comparativa" class="table-section">
+      <div class="container">
+        <div class="section-header reveal-item">
+          <h2>Comparativa del Ecosistema: Lentes IA vs. XR / Hardware 2026</h2>
+          <p>Referencia rápida de arquitectura, interacción y enfoque de uso en nuestra tienda.</p>
+        </div>
+
+        <div class="table-responsive reveal-item">
+          <table class="specs-table">
+            <caption>Especificaciones comparadas del ecosistema disponible</caption>
+            <thead>
+              <tr>
+                <th scope="col" rowspan="2">Línea de Producto</th>
+                <th scope="col" colspan="2">Características Principales</th>
+                <th scope="col" rowspan="2">Ideal Para</th>
+              </tr>
+              <tr>
+                <th scope="col">Interacción &amp; Óptica</th>
+                <th scope="col">Procesamiento / IA</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Ray-Ban Meta (Gen 3) &amp; Oakley Meta</th>
+                <td>Cámara 16 MP 4K, HUD micro-LED y audio abierto</td>
+                <td>Snapdragon AR2 Gen 2 + Meta AI</td>
+                <td>Movilidad diaria, deporte y captura manos libres</td>
+              </tr>
+              <tr>
+                <th scope="row">Meta Quest 3 &amp; Meta VR Glasses</th>
+                <td>Passthrough a color de alta resolución y ópticas pancake</td>
+                <td>Arquitectura XR de baja latencia</td>
+                <td>Realidad mixta, gaming inmersivo y productividad</td>
+              </tr>
+              <tr>
+                <th scope="row">Apple Vision Pro &amp; Galaxy XR</th>
+                <td>Pantallas micro-OLED espaciales y seguimiento ocular/gestual</td>
+                <td>Motor espacial multimodal de alta precisión</td>
+                <td>Espacio de trabajo infinito y cine espacial</td>
+              </tr>
+              <tr>
+                <th scope="row">Muse Charm &amp; Meta Neural Band</th>
+                <td>Factor de forma compacto de muñeca / accesorio inteligente</td>
+                <td>Telemetría biométrica y señales neurales</td>
+                <td>Control gestual sutil y bienestar continuo</td>
+              </tr>
+              <tr>
+                <th scope="row">iPhone 18 Pro Max &amp; Samsung Ballie</th>
+                <td>Flagship móvil Pro y compañero esférico autónomo con proyector</td>
+                <td>IA en dispositivo y navegación inteligente</td>
+                <td>Fotografía avanzada y asistencia en el hogar</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="4">Catálogo ilustrativo de tienda interactiva 2026 • Precios de referencia en Soles (S/).</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN DESGLOSABLES INTERACTIVOS -->
+    <section id="desglose" class="accordion-section">
+      <div class="container">
+        <div class="section-header reveal-item">
+          <h2>Arquitectura Desglosable y Guía de Compra</h2>
+          <p>Haz clic en cada módulo para desplegar detalles del catálogo, vista 3D y proceso de compra.</p>
+        </div>
+
+        <div class="accordion-container reveal-item">
+          <article class="accordion-item">
+            <h3>
+              <button type="button" class="accordion-trigger" aria-expanded="true" aria-controls="panel-1">
+                <span>01. Productos Incluidos en el Desplegable y Catálogo</span>
+                <span class="accordion-icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div id="panel-1" class="accordion-panel open">
+              <div class="accordion-content-inner">
+                <dl class="tech-dl">
+                  <dt>Lentes Inteligentes &amp; Deportivos</dt>
+                  <dd>Ray-Ban Meta Wayfarer (Gen 3), Headliner (Gen 3), Skyler Cat-Eye (Gen 3) y <strong>Oakley Meta</strong>.</dd>
+
+                  <dt>Visores de Realidad Virtual y Mixta (VR / XR)</dt>
+                  <dd><strong>Meta Quest 3</strong>, <strong>Meta VR Glasses</strong>, <strong>Apple Vision Pro</strong> y <strong>Galaxy XR</strong>.</dd>
+
+                  <dt>Wearables, Smartphone y Robótica</dt>
+                  <dd><strong>Muse Charm</strong>, <strong>Meta Neural Band</strong>, <strong>iPhone 18 Pro Max</strong> y <strong>Samsung Ballie</strong>.</dd>
+                </dl>
+              </div>
+            </div>
+          </article>
+
+          <article class="accordion-item">
+            <h3>
+              <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panel-2">
+                <span>02. Cómo Comprar un Producto desde el Menú o la Vista 3D</span>
+                <span class="accordion-icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div id="panel-2" class="accordion-panel">
+              <div class="accordion-content-inner">
+                <ol class="setup-ol">
+                  <li>Abre el desplegable <strong>Productos</strong> en la barra superior o filtra en el catálogo principal.</li>
+                  <li>Haz clic sobre el producto que desees: se actualizará la vitrina 3D y serás llevado al formulario de compra.</li>
+                  <li>El campo de producto, el precio unitario y el resumen en tiempo real se sincronizan automáticamente.</li>
+                  <li>Completa tus datos, aplica el código <strong>META2026</strong> si corresponde y confirma tu pedido.</li>
+                </ol>
+              </div>
+            </div>
+          </article>
+
+          <article class="accordion-item">
+            <h3>
+              <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panel-3">
+                <span>03. Garantía, Envíos y Descuentos por Volumen</span>
+                <span class="accordion-icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div id="panel-3" class="accordion-panel">
+              <div class="accordion-content-inner">
+                <p>Obtén 8% de descuento desde 3 unidades, 15% desde 5 unidades y 10% adicional con el código <strong>META2026</strong>. Todos los pedidos incluyen cobertura de garantía y seguimiento en sesión.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN FORMULARIO DE COMPRA Y COTIZADOR EN VIVO -->
+    <section id="reserva" class="checkout-section">
+      <div class="container checkout-grid">
+        <div class="form-wrapper reveal-item">
+          <div class="checkout-badge-row">
+            <span class="active-product-pill" id="pillProductoActivo">Comprando: Ray-Ban Meta Wayfarer (Gen 3)</span>
+          </div>
+          <h2>Formulario de Compra y Cotización en Vivo</h2>
+          <p class="form-intro">El producto seleccionado aparece precargado aquí. Completa tus datos para calcular el total en soles (S/) y confirmar tu compra.</p>
+
+          <form id="formPedido" novalidate>
+            <div class="form-group">
+              <label for="clienteNombre">Nombre y Apellidos *</label>
+              <input type="text" id="clienteNombre" name="clienteNombre" placeholder="Ej. Ana Hidalgo" pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ\s]{3,50}" required aria-describedby="ayudaNombre">
+              <small id="ayudaNombre" class="help-text">Ingresa solo letras y espacios (mínimo 3 caracteres).</small>
+            </div>
+
+            <div class="form-group">
+              <label for="clienteCorreo">Correo Electrónico *</label>
+              <input type="email" id="clienteCorreo" name="clienteCorreo" placeholder="nombre@dominio.com" required aria-describedby="ayudaCorreo">
+              <small id="ayudaCorreo" class="help-text">Ejemplo válido: estudiante@certus.edu.pe</small>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="selectModelo">Producto a Comprar *</label>
+                <select id="selectModelo" name="selectModelo" required></select>
+              </div>
+
+              <div class="form-group">
+                <label for="cantidadUnidades">Cantidad (1 a 10) *</label>
+                <input type="number" id="cantidadUnidades" name="cantidadUnidades" value="1" min="1" max="10" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="tipoCristal">Edición / Plan / Accesorio *</label>
+                <select id="tipoCristal" name="tipoCristal">
+                  <option value="estandar">Configuración Estándar (+S/ 0)</option>
+                  <option value="transitions">Pack Pro / Lentes Transitions (+S/ 250)</option>
+                  <option value="receta">Cobertura Extendida / Graduación (+S/ 320)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="codigoPromo">Código Promocional (Opcional)</label>
+                <input type="text" id="codigoPromo" name="codigoPromo" placeholder="Prueba: META2026" maxlength="10">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="notasPedido">Dirección de entrega o especificaciones</label>
+              <textarea id="notasPedido" name="notasPedido" rows="3" placeholder="Indica tu dirección de envío en Lima o detalles adicionales de tu pedido..."></textarea>
+            </div>
+
+            <div class="form-group checkbox-group">
+              <input type="checkbox" id="aceptoTerminos" name="aceptoTerminos" required>
+              <label for="aceptoTerminos">Acepto los términos de compra, garantía y políticas de privacidad de datos.</label>
+            </div>
+
+            <div id="mensajesError" class="error-banner" role="alert" aria-live="assertive"></div>
+
+            <div class="form-buttons">
+              <button type="submit" class="btn btn-primary btn-shimmer">Comprar Producto</button>
+              <button type="reset" id="btnLimpiar" class="btn btn-outline">Limpiar Formulario</button>
+            </div>
+          </form>
+        </div>
+
+        <aside class="summary-card reveal-item" aria-label="Resumen de compra">
+          <h3>Resumen en Tiempo Real</h3>
+          <div id="resumenCotizacion" class="quote-box">
+            <p><strong>Producto:</strong> <span id="resModelo">Ray-Ban Meta Wayfarer (Gen 3)</span></p>
+            <p><strong>Precio Unitario:</strong> S/ <span id="resPrecioUnit">1499.00</span></p>
+            <p><strong>Adicional Pack / Opción:</strong> S/ <span id="resExtraCristal">0.00</span></p>
+            <p><strong>Cantidad:</strong> <span id="resCantidad">1</span> unidad(es)</p>
+            <p><strong>Descuento Aplicado:</strong> - S/ <span id="resDescuento">0.00</span></p>
+            <hr>
+            <p class="total-line">Total a Pagar: <strong>S/ <span id="resTotal">1499.00</span></strong></p>
+          </div>
+
+          <div class="orders-history">
+            <h4>Compras Confirmadas en Sesión</h4>
+            <ul id="listaPedidosConfirmados" class="confirmed-list">
+              <li class="empty-msg">Aún no hay compras registradas en esta sesión.</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Ray-Ban Meta &amp; Ecosistema Tech Store Perú — Proyecto Académico CERTUS (Fundamentos de Desarrollo Front-End).</p>
+      <p>HTML5 Semántico • CSS3 Responsivo &amp; Animaciones 3D • JavaScript Moderno ES6+.</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
