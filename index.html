@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Tienda oficial Ray-Ban Meta (Gen 3) y ecosistema de realidad extendida, IA y hardware inteligente: Meta Quest 3, Meta VR Glasses, Oakley Meta, Muse Charm, Meta Neural Band, Apple Vision Pro, iPhone 18 Pro Max, Galaxy XR y Samsung Ballie.">
+  <meta name="description" content="Tienda oficial Ray-Ban Meta (Gen 3) y ecosistema de realidad extendida, IA y hardware inteligente: Meta Quest 3, Meta VR Glasses, Oakley Meta, Muse Charm, Meta Neural Band, Apple Vision Pro, iPhone 18 Pro Max, Samsung Galaxy S26 Ultra, Galaxy XR y Samsung Ballie.">
   <title>Ray-Ban Meta (Gen 3) &amp; Ecosistema Tech | E-Commerce 3D</title>
   <link rel="stylesheet" href="css/styles.css">
 </head>
@@ -34,7 +34,7 @@
             </button>
             <div id="menuProductos" class="dropdown-menu" role="menu" aria-label="Desplegable de productos">
               <div class="dropdown-header-bar">
-                <span>Catálogo E-Commerce (12 productos)</span>
+                <span>Catálogo E-Commerce (13 productos)</span>
                 <button type="button" class="dropdown-link-all" data-filtro-nav="todos">Ver todos</button>
               </div>
               <ul class="dropdown-product-list" id="dropdownProductList"></ul>
@@ -57,7 +57,7 @@
           <p class="eyebrow">NUEVA GENERACIÓN 2026 • E-COMMERCE INTERACTIVO 3D</p>
           <h1>Ray-Ban Meta (Gen 3) y el futuro de la tecnología inteligente.</h1>
           <p class="hero-lead">
-            Explora nuestra tienda de hardware de vanguardia: desde los lentes Ray-Ban Meta (Gen 3) y Oakley Meta hasta Meta Quest 3, Apple Vision Pro, iPhone 18 Pro Max, Galaxy XR, Muse Charm, Meta Neural Band y Samsung Ballie.
+            Explora nuestra tienda de hardware de vanguardia: desde los lentes Ray-Ban Meta (Gen 3) y Oakley Meta hasta Meta Quest 3, Apple Vision Pro, iPhone 18 Pro Max, Samsung Galaxy S26 Ultra, Galaxy XR, Muse Charm, Meta Neural Band y Samsung Ballie.
           </p>
 
           <ul class="hero-highlights">
@@ -110,6 +110,11 @@
                     <stop offset="0%" stop-color="#f8fafc"/>
                     <stop offset="55%" stop-color="#cbd5e1"/>
                     <stop offset="100%" stop-color="#64748b"/>
+                  </linearGradient>
+                  <linearGradient id="galaxyVioletGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#8b5cf6"/>
+                    <stop offset="50%" stop-color="#4c1d95"/>
+                    <stop offset="100%" stop-color="#1e1b4b"/>
                   </linearGradient>
                   <linearGradient id="ballieYellowGrad" x1="15%" y1="10%" x2="85%" y2="90%">
                     <stop offset="0%" stop-color="#fde047"/>
@@ -345,6 +350,34 @@
                   <polygon points="256,48 292,48 272,188 242,188" fill="url(#glareGrad)" class="lens-glare"/>
                 </g>
 
+                <!-- 13. SAMSUNG GALAXY S26 ULTRA - Chasis Armor Aluminum 2.0 Cobalt Violet, módulo cuádruple cámara 200MP + S Pen -->
+                <g class="model-3d-item" data-model-3d="samsung-galaxy-s26-ultra" style="display:none;">
+                  <!-- S Pen integrado al costado con punta y botón -->
+                  <rect x="424" y="42" width="11" height="156" rx="5.5" fill="url(#galaxyVioletGrad)" stroke="#c4b5fd" stroke-width="1.6"/>
+                  <polygon points="424,196 435,196 429.5,212" fill="#e2e8f0"/>
+                  <rect x="427.5" y="84" width="4" height="22" rx="2" fill="#38bdf8"/>
+
+                  <!-- Cuerpo trasero (lado izquierdo en perspectiva) -->
+                  <rect x="166" y="26" width="124" height="190" rx="18" fill="url(#galaxyVioletGrad)" stroke="#a78bfa" stroke-width="2.2"/>
+                  <!-- Anillos individuales de cámara Ultra (200MP f/1.4 + 50MP + 50MP Periscopio + 10MP) -->
+                  <circle cx="192" cy="52" r="11.5" fill="#050811" stroke="#c4b5fd" stroke-width="2"/>
+                  <circle cx="192" cy="52" r="5" fill="#38bdf8" opacity="0.65"/>
+                  <circle cx="192" cy="80" r="11.5" fill="#050811" stroke="#c4b5fd" stroke-width="2"/>
+                  <circle cx="192" cy="108" r="11.5" fill="#050811" stroke="#a855f7" stroke-width="2"/>
+                  <circle cx="220" cy="66" r="8.5" fill="#050811" stroke="#38bdf8" stroke-width="1.6"/>
+                  <circle cx="220" cy="92" r="4" fill="#fef08a"/>
+
+                  <!-- Cuerpo frontal (pantalla 6.9" QHD+ Privacy Display superpuesta en 3D) -->
+                  <rect x="272" y="18" width="138" height="206" rx="19" fill="#090d16" stroke="#a78bfa" stroke-width="2.6"/>
+                  <rect x="279" y="25" width="124" height="192" rx="14" fill="url(#visorGrad)"/>
+                  <!-- Cámara frontal punch-hole -->
+                  <circle cx="341" cy="34" r="3.8" fill="#020617" stroke="#38bdf8" stroke-width="1.2"/>
+                  <!-- Indicador Privacy Display + Galaxy AI -->
+                  <rect x="304" y="188" width="74" height="14" rx="7" fill="#050811" fill-opacity="0.82" stroke="#a78bfa" stroke-width="1"/>
+                  <text x="341" y="198" text-anchor="middle" fill="#e9d5ff" font-family="monospace" font-size="7.5" font-weight="bold">PRIVACY OLED</text>
+                  <polygon points="288,28 332,28 306,214 280,214" fill="url(#glareGrad)" class="lens-glare"/>
+                </g>
+
                 <!-- Telemetría HUD interactiva flotante -->
                 <rect x="358" y="168" width="218" height="44" rx="8" fill="#050811" fill-opacity="0.78" stroke="#38bdf8" stroke-width="1.2"/>
                 <text x="368" y="186" fill="#38bdf8" font-family="monospace" font-size="11" font-weight="bold" id="hudTituloSvg">HUD 3D: RAY-BAN META</text>
@@ -365,6 +398,7 @@
               <button type="button" class="chip-3d" data-3d-id="muse-charm">Muse Charm</button>
               <button type="button" class="chip-3d" data-3d-id="meta-neural-band">Neural Band</button>
               <button type="button" class="chip-3d" data-3d-id="iphone-18-pro-max">iPhone 18 PM</button>
+              <button type="button" class="chip-3d" data-3d-id="samsung-galaxy-s26-ultra">S26 Ultra</button>
               <button type="button" class="chip-3d" data-3d-id="samsung-ballie">Ballie</button>
             </div>
 
@@ -448,10 +482,10 @@
                 <td>Control gestual sutil y bienestar continuo</td>
               </tr>
               <tr>
-                <th scope="row">iPhone 18 Pro Max &amp; Samsung Ballie</th>
-                <td>Flagship móvil Pro y compañero esférico autónomo con proyector</td>
-                <td>IA en dispositivo y navegación inteligente</td>
-                <td>Fotografía avanzada y asistencia en el hogar</td>
+                <th scope="row">iPhone 18 Pro Max, Samsung Galaxy S26 Ultra &amp; Samsung Ballie</th>
+                <td>Flagships Pro/Ultra (200MP, S Pen, Privacy Display) y robot esférico con proyector</td>
+                <td>Snapdragon 8 Elite Gen 5 / Galaxy AI e IA en dispositivo</td>
+                <td>Fotografía profesional, productividad móvil y asistencia en el hogar</td>
               </tr>
             </tbody>
             <tfoot>
@@ -490,7 +524,7 @@
                   <dd><strong>Meta Quest 3</strong>, <strong>Meta VR Glasses</strong>, <strong>Apple Vision Pro</strong> y <strong>Galaxy XR</strong>.</dd>
 
                   <dt>Wearables, Smartphone y Robótica</dt>
-                  <dd><strong>Muse Charm</strong>, <strong>Meta Neural Band</strong>, <strong>iPhone 18 Pro Max</strong> y <strong>Samsung Ballie</strong>.</dd>
+                  <dd><strong>Muse Charm</strong>, <strong>Meta Neural Band</strong>, <strong>iPhone 18 Pro Max</strong>, <strong>Samsung Galaxy S26 Ultra</strong> y <strong>Samsung Ballie</strong>.</dd>
                 </dl>
               </div>
             </div>

@@ -157,6 +157,21 @@ const CATALOGO_MODELOS = [
     spec2: "Cámara Pro Avanzada"
   },
   {
+    id: "samsung-galaxy-s26-ultra",
+    estilo: "Smartphones & Robótica",
+    nombre: "Samsung Galaxy S26 Ultra",
+    acabado: "Cobalt Violet • Privacy Display 6.9\" & S Pen",
+    descripcion: "Flagship Ultra con Snapdragon 8 Elite Gen 5, pantalla Privacy Display QHD+, cámara de 200 MP f/1.4, S Pen y Galaxy AI.",
+    precioBase: 5699,
+    shape3d: "phone",
+    frameFill: "url(#galaxyVioletGrad)",
+    lensFill: "url(#visorGrad)",
+    hudTitle: "3D: GALAXY S26 ULTRA",
+    hudSub: "200MP f/1.4 • Privacy Display",
+    spec1: "Privacy Display 6.9\"",
+    spec2: "200MP + S Pen + Galaxy AI"
+  },
+  {
     id: "galaxy-xr",
     estilo: "Realidad XR/VR",
     nombre: "Galaxy XR",
