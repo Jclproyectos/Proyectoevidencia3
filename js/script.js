@@ -203,53 +203,9 @@ const CATALOGO_MODELOS = [
   }
 ];
 
-const COMANDOS_META_AI = [
-  {
-    frase: "«Hey Meta, traduce este cartel del japonés al español en mi pantalla HUD.»",
-    hud: "TRADUCCIÓN: Salida Norte →"
-  },
-  {
-    frase: "«Hey Meta, abre la vista 3D del producto y llévame al formulario de compra.»",
-    hud: "E-COMMERCE 3D: LISTO"
-  },
-  {
-    frase: "«Hey Meta, compara Meta Quest 3, Apple Vision Pro y Galaxy XR en el catálogo.»",
-    hud: "XR / VR: 3 MODELOS ACTIVOS"
-  },
-  {
-    frase: "«Hey Meta, aplica el código META2026 para obtener 10% de descuento en mi pedido.»",
-    hud: "PROMO META2026: -10% DTO"
-  }
-];
-
 let historialReservas = [];
-let indiceComandoActual = 0;
-let productoActivo3DId = "wayfarer";
-
-// Selección moderna del DOM
-const btnMenuMobile = document.querySelector("#btnMenuMobile");
-const navPrincipal = document.querySelector("#navPrincipal");
-const navDropdownProductos = document.querySelector("#navDropdownProductos");
-const btnDropdownProductos = document.querySelector("#btnDropdownProductos");
-const dropdownProductList = document.querySelector("#dropdownProductList");
-
-const btnSimularIA = document.querySelector("#btnSimularIA");
-const textoIA = document.querySelector("#textoIA");
-const voiceBars = document.querySelector("#voiceBars");
-const hudTituloSvg = document.querySelector("#hudTituloSvg");
-const hudTextoSvg = document.querySelector("#hudTextoSvg");
-const glassesStage = document.querySelector("#glassesStage");
-const glasses3dWrapper = document.querySelector("#glasses3dWrapper");
-const badge3dProducto = document.querySelector("#badge3dProducto");
-const btnComprarDesde3D = document.querySelector("#btnComprarDesde3D");
-const stageSpec1 = document.querySelector("#stageSpec1");
-const stageSpec2 = document.querySelector("#stageSpec2");
-const chips3d = document.querySelectorAll(".chip-3d");
-
-const modelos3dItems = document.querySelectorAll(".model-3d-item");
 
 const catalogoGrid = document.querySelector("#catalogoGrid");
-const botonesFiltro = document.querySelectorAll(".filter-btn");
 const triggersAcordeon = document.querySelectorAll(".accordion-trigger");
 
 const formPedido = document.querySelector("#formPedido");
@@ -278,76 +234,12 @@ function poblarSelectProductos() {
   }
 }
 
-// Poblar desplegable "Productos" en el menú superior
-function poblarDesplegableProductos() {
-  dropdownProductList.innerHTML = "";
-  for (let i = 0; i < CATALOGO_MODELOS.length; i++) {
-    const prod = CATALOGO_MODELOS[i];
-    const li = document.createElement("li");
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "dropdown-item-btn";
-    btn.setAttribute("data-producto-id", prod.id);
-    btn.innerHTML = `
-      <span class="dropdown-item-name">${prod.nombre}</span>
-      <span class="dropdown-item-meta">
-        <span class="dropdown-item-price">S/ ${prod.precioBase.toLocaleString("es-PE")}</span>
-        <span class="dropdown-item-cta">Comprar</span>
-      </span>
-    `;
-    btn.addEventListener("click", () => {
-      cerrarDesplegableProductos();
-      cerrarMenuMovil();
-      seleccionarProductoParaCompra(prod.id, true);
-    });
-    li.appendChild(btn);
-    dropdownProductList.appendChild(li);
-  }
-}
-
-function cerrarDesplegableProductos() {
-  navDropdownProductos.classList.remove("open");
-  btnDropdownProductos.setAttribute("aria-expanded", "false");
-}
-
-function cerrarMenuMovil() {
-  navPrincipal.classList.remove("open");
-  btnMenuMobile.setAttribute("aria-expanded", "false");
-}
-
-// Actualiza la escena 3D estilo Ray-Ban Meta con el producto seleccionado
-function actualizarEscena3D(productoId) {
-  const prod = buscarProductoPorId(productoId);
-  productoActivo3DId = prod.id;
-
-  modelos3dItems.forEach((grupo) => {
-    grupo.style.display = grupo.getAttribute("data-model-3d") === prod.id ? "block" : "none";
-  });
-
-  badge3dProducto.textContent = `VISTA 3D • ${prod.nombre.toUpperCase()}`;
-  hudTituloSvg.textContent = prod.hudTitle;
-  hudTextoSvg.textContent = prod.hudSub;
-  stageSpec1.textContent = prod.spec1;
-  stageSpec2.textContent = prod.spec2;
-
-  chips3d.forEach((chip) => {
-    chip.classList.toggle("active", chip.getAttribute("data-3d-id") === prod.id);
-  });
-
-  // Pulso sutil de rotación 3D al cambiar de producto
-  glasses3dWrapper.style.transform = "rotateX(8deg) rotateY(-12deg) scale(1.04)";
-  setTimeout(() => {
-    glasses3dWrapper.style.transform = "rotateX(0deg) rotateY(0deg) scale(1)";
-  }, 420);
-}
-
 // Selecciona un producto: actualiza 3D, formulario de compra y desplaza a #reserva si se solicita
 function seleccionarProductoParaCompra(productoId, irAlFormulario = true) {
   const prod = buscarProductoPorId(productoId);
   selectModelo.value = prod.id;
-  actualizarEscena3D(prod.id);
+  vitrina.mostrar(prod, true);
   actualizarResumenDOM();
-  resaltarTarjetaActiva(prod.id);
 
   if (irAlFormulario) {
     const seccionReserva = document.querySelector("#reserva");
@@ -404,51 +296,38 @@ function calcularCotizacionTotal(precioUnitario, extraCristal, cantidadRaw, codi
   return { cantidad, subtotal, descuento, totalFinal };
 }
 
-// Renderizado del catálogo usando bucle for
-function renderizarCatalogo(filtroEstilo) {
-  catalogoGrid.innerHTML = "";
-
-  for (let i = 0; i < CATALOGO_MODELOS.length; i++) {
-    const producto = CATALOGO_MODELOS[i];
-    if (filtroEstilo === "todos" || producto.estilo === filtroEstilo) {
-      const card = document.createElement("article");
-      card.className = "product-card";
-      if (producto.id === selectModelo.value) {
-        card.classList.add("selected-card");
-      }
-      card.setAttribute("data-id", producto.id);
-      card.innerHTML = `
-        <div>
-          <span class="product-tag">${producto.estilo} • ${producto.acabado}</span>
-          <h3>${producto.nombre}</h3>
-          <p>${producto.descripcion}</p>
+function renderizarCatalogo(productos) {
+  catalogoGrid.replaceChildren();
+  for (const producto of productos) {
+    const card = document.createElement("article");
+    card.className = "product-card";
+    card.classList.toggle("selected-card", producto.id === selectModelo.value);
+    card.dataset.id = producto.id;
+    card.innerHTML = `
+      <div>
+        <span class="product-tag">${producto.estilo} • ${producto.acabado}</span>
+        <h3>${producto.nombre}</h3>
+        <p>${producto.descripcion}</p>
+      </div>
+      <div>
+        <p class="product-price">S/ ${producto.precioBase.toLocaleString("es-PE")}</p>
+        <div class="product-actions">
+          <button type="button" class="btn btn-primary btn-shimmer btn-seleccionar" aria-label="Comprar ${producto.nombre}">Comprar</button>
+          <button type="button" class="btn btn-outline btn-vista-3d" aria-label="Ver en 3D ${producto.nombre}">Ver en 3D</button>
         </div>
-        <div>
-          <p class="product-price">S/ ${producto.precioBase.toLocaleString("es-PE")}</p>
-          <button type="button" class="btn btn-primary btn-shimmer btn-seleccionar" data-modelo-id="${producto.id}">
-            Comprar este producto
-          </button>
-        </div>
-      `;
-
-      // Clic en toda la tarjeta o en el botón lleva al formulario de compra con el producto elegido
-      card.addEventListener("click", (ev) => {
-        if (!ev.target.closest(".btn-seleccionar")) {
-          seleccionarProductoParaCompra(producto.id, true);
-        }
-      });
-
-      catalogoGrid.appendChild(card);
-    }
+      </div>
+    `;
+    catalogoGrid.appendChild(card);
   }
-
-  catalogoGrid.querySelectorAll(".btn-seleccionar").forEach((boton) => {
-    boton.addEventListener("click", (ev) => {
-      ev.stopPropagation();
-      seleccionarProductoParaCompra(boton.getAttribute("data-modelo-id"), true);
-    });
-  });
 }
+
+catalogoGrid.addEventListener("click", (evento) => {
+  const tarjeta = evento.target.closest(".product-card");
+  if (!tarjeta) return;
+  const verEn3D = Boolean(evento.target.closest(".btn-vista-3d"));
+  seleccionarProductoParaCompra(tarjeta.dataset.id, !verEn3D);
+  if (verEn3D) vitrina.enfocar();
+});
 
 function actualizarResumenDOM() {
   const opcionSeleccionada = selectModelo.options[selectModelo.selectedIndex];
@@ -465,9 +344,7 @@ function actualizarResumenDOM() {
   document.querySelector("#resDescuento").textContent = calculo.descuento.toFixed(2);
   document.querySelector("#resTotal").textContent = calculo.totalFinal.toFixed(2);
 
-  if (opcionSeleccionada.value !== productoActivo3DId) {
-    actualizarEscena3D(opcionSeleccionada.value);
-  }
+  vitrina.mostrar(buscarProductoPorId(opcionSeleccionada.value));
   resaltarTarjetaActiva(opcionSeleccionada.value);
 }
 
@@ -492,85 +369,6 @@ function renderizarHistorialPedidos() {
 // ==========================================================================
 // EVENTOS INTERACTIVOS Y ANIMACIONES 3D
 // ==========================================================================
-
-// Desplegable "Productos"
-btnDropdownProductos.addEventListener("click", (e) => {
-  e.stopPropagation();
-  const abierto = navDropdownProductos.classList.toggle("open");
-  btnDropdownProductos.setAttribute("aria-expanded", String(abierto));
-});
-
-document.addEventListener("click", (e) => {
-  if (!navDropdownProductos.contains(e.target)) {
-    cerrarDesplegableProductos();
-  }
-});
-
-document.querySelector("[data-filtro-nav='todos']").addEventListener("click", () => {
-  cerrarDesplegableProductos();
-  cerrarMenuMovil();
-  botonesFiltro.forEach((b) => b.classList.toggle("active", b.getAttribute("data-filtro") === "todos"));
-  renderizarCatalogo("todos");
-  document.querySelector("#modelos").scrollIntoView({ behavior: "smooth" });
-});
-
-// Rotación 3D interactiva al mover el mouse sobre la vitrina
-glassesStage.addEventListener("mousemove", (e) => {
-  const rect = glassesStage.getBoundingClientRect();
-  const x = e.clientX - rect.left;
-  const y = e.clientY - rect.top;
-  const rotateY = ((x / rect.width) - 0.5) * 24;
-  const rotateX = (0.5 - (y / rect.height)) * 18;
-  glasses3dWrapper.style.transform = `rotateX(${rotateX.toFixed(1)}deg) rotateY(${rotateY.toFixed(1)}deg) scale(1.04)`;
-});
-
-glassesStage.addEventListener("mouseleave", () => {
-  glasses3dWrapper.style.transform = "rotateX(0deg) rotateY(0deg) scale(1)";
-});
-
-// Chips rápidos de vista 3D
-chips3d.forEach((chip) => {
-  chip.addEventListener("click", () => {
-    const id = chip.getAttribute("data-3d-id");
-    actualizarEscena3D(id);
-    selectModelo.value = id;
-    actualizarResumenDOM();
-  });
-});
-
-// Comprar directamente el producto mostrado en 3D
-btnComprarDesde3D.addEventListener("click", () => {
-  seleccionarProductoParaCompra(productoActivo3DId, true);
-});
-
-// Menú móvil
-btnMenuMobile.addEventListener("click", () => {
-  const estaAbierto = navPrincipal.classList.toggle("open");
-  btnMenuMobile.setAttribute("aria-expanded", String(estaAbierto));
-});
-
-// Simulador de voz Meta AI + actualización del visor HUD 3D
-btnSimularIA.addEventListener("click", () => {
-  const item = COMANDOS_META_AI[indiceComandoActual];
-  textoIA.innerHTML = `<strong>Meta AI Activa:</strong> ${item.frase}`;
-  hudTextoSvg.textContent = item.hud;
-
-  voiceBars.classList.add("speaking");
-  setTimeout(() => {
-    voiceBars.classList.remove("speaking");
-  }, 2400);
-
-  indiceComandoActual = (indiceComandoActual + 1) % COMANDOS_META_AI.length;
-});
-
-// Filtros del catálogo
-botonesFiltro.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    botonesFiltro.forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
-    renderizarCatalogo(btn.getAttribute("data-filtro"));
-  });
-});
 
 // Desglosables (Acordeones)
 triggersAcordeon.forEach((trigger) => {
@@ -649,8 +447,11 @@ const observadorScroll = new IntersectionObserver(
 document.querySelectorAll(".reveal-item").forEach((el) => observadorScroll.observe(el));
 
 // Inicialización
+const vitrina = iniciarVitrina(
+  (id) => seleccionarProductoParaCompra(id, false),
+  seleccionarProductoParaCompra
+);
 poblarSelectProductos();
-poblarDesplegableProductos();
-renderizarCatalogo("todos");
-actualizarEscena3D("wayfarer");
+const filtros = iniciarFiltrosCatalogo(CATALOGO_MODELOS, renderizarCatalogo);
+iniciarNavegacion(CATALOGO_MODELOS, seleccionarProductoParaCompra, filtros.restablecer);
 actualizarResumenDOM();

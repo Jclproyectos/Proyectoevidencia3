@@ -669,7 +669,36 @@ section {
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.65rem;
-  margin-bottom: 2.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.price-filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 12rem));
+  align-items: end;
+  justify-content: center;
+  gap: 0.85rem;
+}
+
+.price-filters .btn {
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+
+.price-filters input[aria-invalid="true"] {
+  border-color: var(--accent-danger);
+}
+
+.catalog-status {
+  margin: 1rem 0 1.5rem;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.product-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
 }
 
 .filter-btn {
@@ -1145,6 +1174,8 @@ textarea:focus {
    9. MEDIA QUERIES (Breakpoints 768px y 1024px)
    ========================================================================== */
 @media screen and (min-width: 768px) {
+  .price-filters { grid-template-columns: repeat(2, 12rem) auto; }
+  .price-filters .btn { grid-column: auto; }
   .menu-toggle { display: none; }
   .main-nav { display: block; width: auto; }
   .main-nav > ul { flex-direction: row; align-items: center; padding-top: 0; gap: 1.2rem; }

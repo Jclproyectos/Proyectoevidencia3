@@ -419,7 +419,7 @@
       <div class="container">
         <div class="section-header reveal-item">
           <h2>Catálogo E-Commerce de Productos</h2>
-          <p>Filtra por categoría o haz clic en cualquier producto para llevarlo directo al formulario de compra y previsualizarlo en 3D.</p>
+          <p>Filtra por categoría y precio para encontrar un producto, verlo en 3D o cotizar su compra.</p>
         </div>
 
         <div class="filter-bar reveal-item" role="group" aria-label="Filtrar productos por categoría">
@@ -430,7 +430,19 @@
           <button type="button" class="filter-btn" data-filtro="Smartphones &amp; Robótica">Smartphones &amp; Robótica</button>
         </div>
 
-        <div id="catalogoGrid" class="products-grid" aria-live="polite"></div>
+        <div class="price-filters" role="group" aria-label="Filtrar por precio en soles">
+          <div>
+            <label for="precioMinimo">Precio mínimo (S/)</label>
+            <input id="precioMinimo" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Sin mínimo" aria-describedby="estadoCatalogo">
+          </div>
+          <div>
+            <label for="precioMaximo">Precio máximo (S/)</label>
+            <input id="precioMaximo" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Sin máximo" aria-describedby="estadoCatalogo">
+          </div>
+          <button type="button" class="btn btn-outline" id="limpiarFiltros">Limpiar filtros</button>
+        </div>
+        <p id="estadoCatalogo" class="catalog-status" role="status"></p>
+        <div id="catalogoGrid" class="products-grid"></div>
       </div>
     </section>
 
@@ -670,6 +682,10 @@
     </div>
   </footer>
 
+  <script src="js/navegacion.js"></script>
+  <script src="js/vitrina.js"></script>
+  <script src="js/busqueda-precio.js"></script>
+  <script src="js/filtros-catalogo.js"></script>
   <script src="js/script.js"></script>
 </body>
 </html>
